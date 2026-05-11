@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成长记录 - 沈溪月的成长记录</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .growth-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .growth-form input {
+      padding: 12px 15px;
+      border: 2px solid #f0f0f5;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .growth-form input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    .growth-chart {
+      margin-top: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+      border-radius: var(--border-radius);
+      text-align: center;
+    }
+    .growth-chart-placeholder {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav>
+    <a href="index.html" class="nav-brand">沈溪月</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 首页</a></li>
+      <li><a href="gallery.html">📷 相册</a></li>
+      <li><a href="growth.html" class="active">📊 成长记录</a></li>
+      <li><a href="milestones.html">⭐ 里程碑</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">📊 成长记录</h1>
+      <p class="page-subtitle">记录身高体重的点点变化</p>
+    </header>
+
+    <!-- 添加记录表单 -->
+    <section class="card">
+      <h2 class="card-title">➕ 添加新记录</h2>
+      <form class="growth-form" id="growth-form">
+        <input type="date" id="growth-date" required>
+        <input type="number" id="growth-height" placeholder="身高 (cm)" step="0.1" min="0">
+        <input type="number" id="growth-weight" placeholder="体重 (kg)" step="0.01" min="0">
+        <button type="submit" class="btn">💾 保存</button>
+      </form>
+    </section>
+
+    <!-- 成长数据表格 -->
+    <section class="card">
+      <h2 class="card-title">📈 记录列表</h2>
+      <table class="growth-table" id="growth-table">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>身高 (cm)</th>
+            <th>体重 (kg)</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="growth-tbody">
+          <tr>
+            <td>2026年4月11日</td>
+            <td>50</td>
+            <td>3.2</td>
+            <td><button class="btn" style="padding: 5px 15px; font-size: 0.85rem;">编辑</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="empty-growth" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">📊</div>
+        <p class="empty-state-text">还没有记录哦～<br>快去添加第一条记录吧！</p>
+      </div>
+    </section>
+
+    <!-- 简易图表区域 -->
+    <section class="growth-chart">
+      <h3 class="card-title" style="justify-content: center;">📉 成长曲线</h3>
+      <div class="growth-chart-placeholder">
+        🌟 记录更多数据后，这里会显示成长曲线图
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>沈溪月的成长记录 💕</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 添加成长记录
+    document.getElementById('growth-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const date = document.getElementById('growth-date').value;
+      const height = document.getElementById('growth-height').value;
+      const weight = document.getElementById('growth-weight').value;
+
+      if (!height && !weight) {
+        alert('请至少填写身高或体重');
+        return;
+      }
+
+      alert('演示模式：\n\n实际使用时，这条记录会保存到本地存储或文件中。\n\n日期：' + date + '\n身高：' + (height || '-') + 'cm\n体重：' + (weight || '-') + 'kg');
+    });
+  </script>
+</body>
+</html>

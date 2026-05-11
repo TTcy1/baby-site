@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沈溪月的成长记录</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav>
+    <a href="index.html" class="nav-brand">沈溪月</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">🏠 首页</a></li>
+      <li><a href="gallery.html">📷 相册</a></li>
+      <li><a href="growth.html">📊 成长记录</a></li>
+      <li><a href="milestones.html">⭐ 里程碑</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="container">
+    <!-- 宝宝信息卡片 -->
+    <section class="card baby-info-card">
+      <div class="baby-avatar">👶</div>
+      <h1 class="baby-name">沈溪月</h1>
+      <p style="color: var(--secondary-color); font-size: 1.1rem;">欢迎来到我的小世界 🌙</p>
+
+      <div class="baby-birth-info">
+        <div class="birth-info-item">
+          <div class="label">出生日期</div>
+          <div class="value">2026年4月11日</div>
+        </div>
+        <div class="birth-info-item">
+          <div class="label">星座</div>
+          <div class="value">白羊座 ♈</div>
+        </div>
+        <div class="birth-info-item">
+          <div class="label">当前天数</div>
+          <div class="value" id="baby-days">-- 天</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最近动态 -->
+    <section class="card">
+      <h2 class="card-title">📅 最近动态</h2>
+      <div id="recent-updates">
+        <div class="empty-state">
+          <div class="empty-state-icon">🌸</div>
+          <p class="empty-state-text">还没有记录哦～<br>快去添加第一条成长记录吧！</p>
+          <br>
+          <a href="gallery.html" class="btn">➕ 添加照片</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷入口 -->
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+      <div class="card" style="text-align: center; cursor: pointer;" onclick="location.href='gallery.html'">
+        <div style="font-size: 3rem; margin-bottom: 15px;">📷</div>
+        <h3 style="color: var(--primary-color);">宝宝相册</h3>
+        <p style="color: var(--text-light);">记录每一个可爱瞬间</p>
+      </div>
+
+      <div class="card" style="text-align: center; cursor: pointer;" onclick="location.href='growth.html'">
+        <div style="font-size: 3rem; margin-bottom: 15px;">📊</div>
+        <h3 style="color: var(--primary-color);">成长记录</h3>
+        <p style="color: var(--text-light);">身高体重一点点变化</p>
+      </div>
+
+      <div class="card" style="text-align: center; cursor: pointer;" onclick="location.href='milestones.html'">
+        <div style="font-size: 3rem; margin-bottom: 15px;">⭐</div>
+        <h3 style="color: var(--primary-color);">重要里程碑</h3>
+        <p style="color: var(--text-light);">人生第一次的见证</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>沈溪月的成长记录 · 用心记录每一个瞬间 💕</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

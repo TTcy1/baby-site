@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>里程碑 - 沈溪月的成长记录</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .milestone-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) {
+      .milestone-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    .milestone-form input,
+    .milestone-form select {
+      padding: 12px 15px;
+      border: 2px solid #f0f0f5;
+      border-radius: 15px;
+      font-size: 1rem;
+    }
+    .milestone-form input:focus,
+    .milestone-form select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    .milestone-item-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .milestone-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .milestone-preset {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+      border: 2px solid var(--primary-color);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .milestone-preset:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav>
+    <a href="index.html" class="nav-brand">沈溪月</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 首页</a></li>
+      <li><a href="gallery.html">📷 相册</a></li>
+      <li><a href="growth.html">📊 成长记录</a></li>
+      <li><a href="milestones.html" class="active">⭐ 里程碑</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">⭐ 重要里程碑</h1>
+      <p class="page-subtitle">记录人生中的每一个"第一次"</p>
+    </header>
+
+    <!-- 添加里程碑 -->
+    <section class="card">
+      <h2 class="card-title">➕ 记录新里程碑</h2>
+      <form class="milestone-form" id="milestone-form">
+        <input type="date" id="milestone-date" required>
+        <input type="text" id="milestone-title" placeholder="里程碑标题，如：第一次微笑" required>
+        <select id="milestone-icon">
+          <option value="👶">👶 出生</option>
+          <option value="😊">😊 微笑</option>
+          <option value="👀">👀 看清</option>
+          <option value="🗣️">🗣️ 说话</option>
+          <option value="🤸">🤸 翻身</option>
+          <option value="🍼">🍼 断奶</option>
+          <option value="🚶">🚶 走路</option>
+          <option value="🌟">🌟 其他</option>
+        </select>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn" style="width: 100%;">💾 保存里程碑</button>
+        </div>
+      </form>
+
+      <div class="milestone-presets">
+        <span style="color: var(--text-light); margin-right: 10px;">快速添加：</span>
+        <button class="milestone-preset" onclick="fillPreset('第一次微笑', '😊')">😊 第一次微笑</button>
+        <button class="milestone-preset" onclick="fillPreset('第一次抬头', '👀')">👀 第一次抬头</button>
+        <button class="milestone-preset" onclick="fillPreset('第一次翻身', '🤸')">🤸 第一次翻身</button>
+        <button class="milestone-preset" onclick="fillPreset('第一次叫妈妈', '🗣️')">🗣️ 第一次叫妈妈</button>
+        <button class="milestone-preset" onclick="fillPreset('第一次走路', '🚶')">🚶 第一次走路</button>
+      </div>
+    </section>
+
+    <!-- 里程碑时间线 -->
+    <section class="card">
+      <h2 class="card-title">📅 里程碑时间线</h2>
+      <div class="timeline" id="milestone-timeline">
+        <!-- 示例里程碑 -->
+        <div class="timeline-item">
+          <div class="timeline-date">2026年4月11日</div>
+          <div class="timeline-title">👶 来到这个世界</div>
+          <div class="timeline-desc">沈溪月出生了！这是人生最重要的起点。</div>
+        </div>
+      </div>
+
+      <div id="empty-milestone" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">⭐</div>
+        <p class="empty-state-text">还没有里程碑记录哦～<br>快去记录宝宝的第一个重要时刻吧！</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>沈溪月的成长记录 💕</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 预设填充
+    function fillPreset(title, icon) {
+      document.getElementById('milestone-title').value = title;
+      document.getElementById('milestone-icon').value = icon;
+      document.getElementById('milestone-date').focus();
+    }
+
+    // 添加里程碑
+    document.getElementById('milestone-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const date = document.getElementById('milestone-date').value;
+      const title = document.getElementById('milestone-title').value;
+      const icon = document.getElementById('milestone-icon').value;
+
+      alert('演示模式：\n\n实际使用时，这个里程碑会保存到本地存储或文件中。\n\n日期：' + date + '\n标题：' + title + '\n图标：' + icon);
+    });
+  </script>
+</body>
+</html>

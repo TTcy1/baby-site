@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相册 - 沈溪月的成长记录</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .add-photo-section {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 30px;
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+      border-radius: var(--border-radius);
+    }
+    .photo-placeholder {
+      border: 3px dashed var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      text-align: center;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .photo-placeholder:hover {
+      background: rgba(255, 158, 196, 0.1);
+      border-color: var(--secondary-color);
+    }
+    .photo-placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav>
+    <a href="index.html" class="nav-brand">沈溪月</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 首页</a></li>
+      <li><a href="gallery.html" class="active">📷 相册</a></li>
+      <li><a href="growth.html">📊 成长记录</a></li>
+      <li><a href="milestones.html">⭐ 里程碑</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">📷 宝宝相册</h1>
+      <p class="page-subtitle">记录每一个可爱瞬间</p>
+    </header>
+
+    <!-- 添加照片区域 -->
+    <section class="add-photo-section">
+      <div class="photo-placeholder" id="photo-upload-area">
+        <div class="photo-placeholder-icon">📸</div>
+        <p style="font-size: 1.1rem; color: var(--text-color);">点击添加宝宝照片</p>
+        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px;">支持 JPG、PNG 格式</p>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" multiple style="display: none;">
+    </section>
+
+    <!-- 照片展示区域 -->
+    <section class="card">
+      <h2 class="card-title">🌸 2026年4月</h2>
+      <div id="photo-grid" class="photo-grid">
+        <!-- 示例照片（稍后替换为真实照片） -->
+        <div class="photo-item" onclick="openLightbox('https://via.placeholder.com/400x400/ff9ec4/ffffff?text=沈溪月')">
+          <img src="https://via.placeholder.com/400x400/ff9ec4/ffffff?text=沈溪月" alt="沈溪月">
+          <div class="photo-caption">4月11日 · 出生第一天</div>
+        </div>
+        <div class="photo-item" onclick="openLightbox('https://via.placeholder.com/400x400/b8a9c9/ffffff?text=睡眠中')">
+          <img src="https://via.placeholder.com/400x400/b8a9c9/ffffff?text=睡眠中" alt="睡眠中">
+          <div class="photo-caption">4月15日 · 甜蜜的睡眠</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多月份（预留） -->
+    <section id="more-months" style="display: none;">
+      <div class="card">
+        <h2 class="card-title">🌸 更多照片</h2>
+        <div id="more-photos" class="photo-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>沈溪月的成长记录 💕</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 照片上传功能
+    const photoUploadArea = document.getElementById('photo-upload-area');
+    const photoInput = document.getElementById('photo-input');
+
+    photoUploadArea.addEventListener('click', () => {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener('change', function(e) {
+      const files = e.target.files;
+      if (files.length > 0) {
+        alert('照片上传功能演示：\n\n实际使用时，可以将照片保存到项目中。\n\n请将照片复制到 /images 文件夹，然后在 photo-grid 中添加对应条目。');
+      }
+    });
+  </script>
+</body>
+</html>
